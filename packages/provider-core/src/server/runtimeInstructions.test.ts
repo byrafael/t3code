@@ -58,6 +58,13 @@ describe("buildRuntimeInstructions", () => {
     assert.include(instructions, "call unwatch_pull_request");
   });
 
+  it("allows agents to use the repository's CLI for PR work", () => {
+    const instructions = buildRuntimeInstructions({ harness: "Codex" });
+    assert.include(instructions, "Prefer pull_request_* for PRs");
+    assert.include(instructions, "You may also use gh, cafe, or the repo's CLI.");
+    assert.notInclude(instructions, "not gh or cafe");
+  });
+
   it("carries the feedback line of the agent feedback mode, and none while it is off", () => {
     assert.notInclude(buildRuntimeInstructions({ harness: "Codex" }), "t3_feedback");
     assert.notInclude(
